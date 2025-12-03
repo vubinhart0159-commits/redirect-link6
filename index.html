@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Chạm để chọn URL</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding:20px; text-align:center; }
+  .url-box {
+    display:inline-block;
+    padding:18px 20px;
+    background:#f2f2f2;
+    border-radius:12px;
+    font-size:20px;
+    user-select:text;
+    -webkit-user-select:text;
+    cursor:text;
+    max-width:90%;
+    word-break:break-word;
+  }
+  .hint { margin-top:14px; color:#555; font-size:15px; }
+</style>
+</head>
+<body>
+  <h2>Chạm 1 lần để chọn URL</h2>
+
+  <div id="url" class="url-box" tabindex="0">
+    https://beacons.ai/tuimufeedback
+  </div>
+
+  <div class="hint">Chạm vào URL để tự động bôi đen và hiển thị menu hệ thống (nếu thiết bị hỗ trợ).</div>
+
+<script>
+(function(){
+  const urlEl = document.getElementById('url');
+
+  function selectText(elem) {
+    const range = document.createRange();
+    range.selectNodeContents(elem);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    try { elem.focus(); } catch(e) {}
+  }
+
+  function onUserTap() {
+    selectText(urlEl);
+  }
+
+  urlEl.addEventListener('touchstart', onUserTap, {passive:true});
+  urlEl.addEventListener('mousedown', onUserTap);
+  urlEl.addEventListener('click', onUserTap);
+
+})();
+</script>
+</body>
+</html>
